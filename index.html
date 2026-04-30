@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cari Santos Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --rosa:#f472b6;
+  --rosa-escuro:#db2777;
+  --rosa-claro:#fce7f3;
+  --rosa-fundo:#fdf2f8;
+  --roxo:#6366f1;
+  --roxo-escuro:#4f46e5;
+  --texto:#1e1b1e;
+  --texto-suave:#6b5f6e;
+  --borda:#f9a8d4;
+  --branco:#ffffff;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--rosa-fundo);min-height:100vh;display:flex;justify-content:center;padding:20px}
+/* ===== TELAS ===== */
+.tela{display:none;width:100%;max-width:500px;background:var(--branco);padding:24px;border-radius:20px;border:1px solid var(--borda);margin:0 auto;box-shadow:0 8px 32px rgba(244,114,182,0.12)}
+.tela.ativo{display:block}
+/* ===== TOPO ===== */
+.topo{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+.btn-icon{background:transparent;border:1px solid var(--borda);border-radius:10px;cursor:pointer;padding:7px 11px;font-size:14px;color:var(--texto);transition:.2s}
+.btn-icon:hover{background:var(--rosa-claro)}
+.btn-text{margin-left:auto;background:var(--roxo);color:white;border:none;border-radius:10px;padding:7px 14px;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;transition:.2s}
+.btn-text:hover{background:var(--roxo-escuro)}
+/* ===== TÍTULOS ===== */
+.studio-nome{font-family:'Playfair Display',serif;text-align:center;font-size:26px;font-weight:600;color:var(--texto);margin-bottom:2px;letter-spacing:.3px}
+.studio-sub{text-align:center;font-size:14px;color:var(--texto-suave);font-weight:300;margin-bottom:20px}
+h2{font-family:'Playfair Display',serif;font-size:18px;font-weight:500;color:var(--texto);text-align:center;margin-bottom:14px}
+h3{font-size:14px;font-weight:500;color:var(--texto-suave);margin:18px 0 8px;text-transform:uppercase;letter-spacing:.6px}
+/* ===== CATEGORIAS ===== */
+.categoria{background:var(--rosa-fundo);padding:13px 16px;margin-top:9px;border-radius:12px;cursor:pointer;font-weight:500;font-size:14px;color:var(--texto);border:1px solid var(--borda);display:flex;justify-content:space-between;align-items:center;transition:.2s}
+.categoria:hover{background:var(--rosa-claro);border-color:var(--rosa)}
+.subservicos{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.subservicos.ativo{max-height:360px;overflow-y:auto;padding-right:3px}
+.subservicos.ativo::-webkit-scrollbar{width:6px}
+.subservicos.ativo::-webkit-scrollbar-track{background:var(--rosa-fundo);border-radius:6px}
+.subservicos.ativo::-webkit-scrollbar-thumb{background:var(--rosa);border-radius:6px}
+.item{background:var(--rosa-fundo);padding:11px 13px;margin-top:8px;border-radius:10px;border:1px solid var(--borda);font-size:13px}
+.item strong{display:block;margin-bottom:3px;color:var(--texto)}
+.item .item-info{color:var(--texto-suave);font-size:12px}
+.item button{margin-top:8px;padding:5px 14px;border:none;border-radius:8px;background:var(--roxo);color:white;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;transition:.2s}
+.item button:hover{background:var(--roxo-escuro)}
+/* ===== PROFISSIONAIS ===== */
+#listaProfissionais{display:flex;flex-direction:column;gap:8px}
+#listaProfissionais button{background:var(--rosa-fundo);color:var(--texto);border:1px solid var(--borda);border-radius:12px;padding:11px 15px;cursor:pointer;font-size:14px;text-align:left;font-family:'DM Sans',sans-serif;transition:.2s}
+#listaProfissionais button:hover{background:var(--rosa-claro);border-color:var(--rosa)}
+#listaProfissionais button.sel{background:var(--rosa-claro);border-color:var(--rosa-escuro);color:var(--rosa-escuro);font-weight:500}
+/* ===== CALENDÁRIO ===== */
+.cal-nav{display:flex;justify-content:space-between;align-items:center;margin:12px 0 8px}
+.cal-nav button{background:transparent;border:1px solid var(--borda);border-radius:9px;padding:5px 11px;cursor:pointer;font-size:14px;color:var(--texto);font-family:'DM Sans',sans-serif;transition:.2s}
+.cal-nav button:hover{background:var(--rosa-claro)}
+#mesAtual{font-size:15px;font-weight:500;cursor:pointer;color:var(--texto);font-family:'Playfair Display',serif}
+
+.meses-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 3 colunas */
+    grid-template-rows: repeat(4, 1fr);    /* 4 linhas */
+    gap: 10px;
+    text-align: center;
+}
+
+.meses-grid div {
+    padding: 15px;
+    cursor: pointer;
+    background: #f0f0f0;
+    border-radius: 5px;
+}
+
+.meses-grid div:hover {
+    background: #007bff;
+    color: white;
+}
+#seletorMes{display:none;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:10px}
+#seletorMes button{padding:8px;font-size:13px;background:var(--rosa-fundo);border:1px solid var(--borda);border-radius:9px;cursor:pointer;color:var(--texto);font-family:'DM Sans',sans-serif}
+#seletorMes button:hover{background:var(--rosa-claro)}
+#dias{display:flex;gap:7px;overflow-x:auto;padding:4px 0}
+.dia{min-width:58px;padding:9px 4px;border-radius:12px;background:var(--rosa-fundo);border:1px solid var(--borda);text-align:center;cursor:pointer;transition:.2s;flex-shrink:0}
+.dia .semana{font-size:11px;color:var(--texto-suave)}
+.dia .numero{font-size:18px;font-weight:500;margin-top:3px;color:var(--texto)}
+.dia:hover:not(.domingo),.dia.ativo{background:var(--rosa-escuro);border-color:var(--rosa-escuro)}
+.dia:hover:not(.domingo) .semana,.dia:hover:not(.domingo) .numero,.dia.ativo .semana,.dia.ativo .numero{color:white}
+.dia.domingo{opacity:.4;cursor:not-allowed}
+.dia.domingo .semana{color:#e11d48}
+/* ===== HORÁRIOS ===== */
+#horarios{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+#horarios button{background:var(--rosa-fundo);color:var(--texto);border:1px solid var(--borda);border-radius:10px;padding:9px 4px;cursor:pointer;font-size:13px;font-family:'DM Sans',sans-serif;transition:.2s}
+#horarios button:hover{background:var(--rosa-escuro);color:white;border-color:var(--rosa-escuro)}
+/* ===== MEUS AGENDAMENTOS ===== */
+#listaAgendamentos .ag-item{background:var(--rosa-fundo);padding:13px;border-radius:12px;margin-top:10px;border:1px solid var(--borda);font-size:13px}
+#listaAgendamentos .ag-item strong{color:var(--texto);display:block;margin-bottom:3px}
+#listaAgendamentos .ag-item span{color:var(--texto-suave)}
+.btn-cancel{background:#fee2e2;color:#991b1b;border:none;border-radius:8px;padding:5px 11px;cursor:pointer;font-size:12px;margin-top:8px;font-family:'DM Sans',sans-serif}
+.btn-cancel:hover{background:#fca5a5}
+/* ===== MODAL ===== */
+.modal-overlay{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:200}
+.modal{background:var(--branco);border-radius:20px;padding:26px;width:90%;max-width:370px;border:1px solid var(--borda);box-shadow:0 20px 60px rgba(219,39,119,.2)}
+.modal h3{font-family:'Playfair Display',serif;text-align:center;margin-bottom:14px;font-size:18px;color:var(--texto)}
+.modal-resumo{background:var(--rosa-fundo);border-radius:10px;padding:11px 13px;font-size:13px;margin-bottom:14px;color:var(--texto-suave);border:1px solid var(--borda);line-height:1.7}
+.modal input,.modal select{width:100%;padding:10px 13px;border:1px solid var(--borda);border-radius:10px;font-size:14px;color:var(--texto);background:var(--branco);margin-bottom:10px;font-family:'DM Sans',sans-serif;outline:none}
+.modal input:focus,.modal select:focus{border-color:var(--rosa-escuro)}
+.modal-btns{display:flex;gap:8px;margin-top:4px}
+.modal-btns button{flex:1;padding:11px;border:none;border-radius:10px;cursor:pointer;font-size:14px;font-family:'DM Sans',sans-serif;transition:.2s}
+.btn-confirmar{background:var(--roxo);color:white}
+.btn-confirmar:hover{background:var(--roxo-escuro)}
+.btn-fechar{background:var(--rosa-fundo);color:var(--texto);border:1px solid var(--borda)}
+.btn-fechar:hover{background:var(--rosa-claro)}
+/* ===== LOGIN PROFISSIONAL ===== */
+.login-logo{font-family:'Playfair Display',serif;font-size:22px;text-align:center;color:var(--texto);margin-bottom:4px}
+.login-sub{text-align:center;font-size:13px;color:var(--texto-suave);margin-bottom:22px}
+.login-form label{display:block;font-size:13px;color:var(--texto-suave);margin-bottom:5px;margin-top:12px}
+.login-form input,.login-form select{width:100%;padding:11px 14px;border:1px solid var(--borda);border-radius:11px;font-size:14px;color:var(--texto);background:var(--branco);font-family:'DM Sans',sans-serif;outline:none}
+.login-form input:focus,.login-form select:focus{border-color:var(--rosa-escuro)}
+.btn-login{width:100%;margin-top:18px;padding:12px;background:var(--rosa-escuro);color:white;border:none;border-radius:11px;font-size:15px;font-family:'DM Sans',sans-serif;cursor:pointer;transition:.2s}
+.btn-login:hover{background:#be185d}
+.login-erro{color:#dc2626;font-size:13px;text-align:center;margin-top:10px;display:none}
+.link-voltar{display:block;text-align:center;margin-top:14px;font-size:13px;color:var(--texto-suave);cursor:pointer}
+.link-voltar:hover{color:var(--rosa-escuro)}
+/* ===== ÁREA DAS PROFISSIONAIS ===== */
+.pro-header{background:linear-gradient(135deg,#fce7f3,#ede9fe);border-radius:14px;padding:16px;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.pro-avatar{width:48px;height:48px;border-radius:50%;background:var(--rosa-escuro);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+.pro-nome{font-family:'Playfair Display',serif;font-size:17px;color:var(--texto)}
+.pro-cargo{font-size:12px;color:var(--texto-suave)}
+.pro-sair{margin-left:auto;background:transparent;border:1px solid var(--borda);border-radius:8px;padding:6px 11px;font-size:12px;cursor:pointer;color:var(--texto-suave);font-family:'DM Sans',sans-serif}
+.pro-sair:hover{background:var(--rosa-claro)}
+/* calendario mensal */
+.cal-mensal{margin-top:4px}
+.cal-mensal .cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-mensal .cal-head button{background:transparent;border:1px solid var(--borda);border-radius:9px;padding:5px 11px;cursor:pointer;font-size:14px;color:var(--texto);font-family:'DM Sans',sans-serif;transition:.2s}
+.cal-mensal .cal-head button:hover{background:var(--rosa-claro)}
+.cal-titulo{font-family:'Playfair Display',serif;font-size:16px;color:var(--texto)}
+.cal-grid-header{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-bottom:4px}
+.cal-grid-header span{text-align:center;font-size:11px;color:var(--texto-suave);padding:4px 0;font-weight:500}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
+.cal-cell{min-height:44px;border-radius:9px;padding:4px;font-size:12px;cursor:pointer;border:1px solid transparent;transition:.15s;position:relative}
+.cal-cell .cel-num{font-size:12px;font-weight:500;color:var(--texto)}
+.cal-cell.vazio{cursor:default}
+.cal-cell.dom .cel-num{color:#fda4af}
+.cal-cell.tem-ag{background:var(--rosa-claro);border-color:var(--borda)}
+.cal-cell.tem-ag:hover{border-color:var(--rosa-escuro)}
+.cal-cell.hoje{background:#ede9fe;border-color:#a5b4fc}
+.cal-cell .ag-bolinha{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rosa-escuro);margin:1px}
+.ag-detalhe{margin-top:16px}
+.ag-detalhe h3{margin-bottom:8px}
+.ag-card{background:var(--rosa-fundo);border:1px solid var(--borda);border-radius:11px;padding:11px 13px;margin-bottom:8px;font-size:13px}
+.ag-card strong{display:block;color:var(--texto);margin-bottom:3px}
+.ag-card span{color:var(--texto-suave);font-size:12px}
+.ag-card .ag-hora{font-family:'Playfair Display',serif;font-size:16px;color:var(--rosa-escuro);float:right;margin-top:-2px}
+.nenhum{font-size:13px;color:var(--texto-suave);text-align:center;padding:20px 0}
+/* ===== LINK PROFISSIONAL (home) ===== */
+.btn-pro{display:block;text-align:center;margin-top:18px;font-size:12px;color:var(--texto-suave);cursor:pointer;text-decoration:none}
+.btn-pro:hover{color:var(--rosa-escuro)}
+/* ===== NOTIF WHATSAPP ===== */
+.wpp-opcoes{display:flex;flex-direction:column;gap:9px;margin-top:16px}
+.wpp-btn{display:flex;align-items:center;gap:10px;padding:12px 15px;background:#dcfce7;border:1px solid #86efac;border-radius:11px;cursor:pointer;font-size:13px;color:#166534;font-family:'DM Sans',sans-serif;transition:.2s}
+.wpp-btn:hover{background:#bbf7d0}
+.wpp-btn svg{width:20px;height:20px;flex-shrink:0}
+</style>
+</head>
+<body>
+
+<!-- ===== TELA 1 — SERVIÇOS ===== -->
+<div id="telaServicos" class="tela ativo">
+  <div class="topo">
+    <button class="btn-icon" onclick="irHome()">🏠</button>
+    <<button class="btn-text" onclick="verMeusAgendamentos()">Meus agendamentos</button>
+  </div>
+  <div class="studio-nome">Cari Santos Studio</div>
+  <div class="studio-sub">Seja bem-vinda ✨</div>
+  <h3>Serviços</h3>
+  <div class="categoria" onclick="toggle('depilacao')">Depilação <span id="arrow-depilacao">▸</span></div>
+  <div id="depilacao" class="subservicos"></div>
+  <div class="categoria" onclick="toggle('cilios')">Extensão de Cílios <span id="arrow-cilios">▸</span></div>
+  <div id="cilios" class="subservicos"></div>
+  <div class="categoria" onclick="toggle('sobrancelha')">Sobrancelhas <span id="arrow-sobrancelha">▸</span></div>
+  <div id="sobrancelha" class="subservicos"></div>
+  <a class="btn-pro" onclick="mostrarTela('telaLogin')">🔒 Área das profissionais</a>
+</div>
+
+<!-- ===== TELA 2 — PROFISSIONAL / CALENDÁRIO ===== -->
+<div id="telaProfissional" class="tela">
+  <div class="topo">
+    <button class="btn-icon" onclick="irHome()">🏠</button>
+    <button class="btn-icon" onclick="voltar()">← Voltar</button>
+    <button class="btn-text" onclick="verMeusAgendamentos()">Meus agendamentos</button>
+  </div>
+  <h2>Escolha a profissional</h2>
+  <div id="listaProfissionais"></div>
+  <div id="calSection" style="display:none">
+    <h3>Escolha o dia</h3>
+    <div class="cal-nav">
+      <button onclick="mudarDia(-1)">◀ Dia</button>
+      <span id="mesAtual" onclick="abrirSeletorMes()"></span>
+      <button onclick="mudarDia(1)">Dia ▶</button>
+    </div>
+    <div id="seletorMes"></div>
+    <div id="dias"></div>
+    <h3>Horários disponíveis</h3>
+    <div id="horarios"></div>
+  </div>
+</div>
+
+<!-- ===== TELA 3 — MEUS AGENDAMENTOS ===== -->
+<div id="telaMeus" class="tela">
+  <div class="topo">
+    <button class="btn-icon" onclick="irHome()">🏠</button>
+    <button class="btn-icon" onclick="voltar()">← Voltar</button>
+  </div>
+  <h2>Meus agendamentos</h2>
+  <div id="listaAgendamentos"></div>
+</div>
+
+<!-- ===== TELA 4 — LOGIN PROFISSIONAL ===== -->
+<div id="telaLogin" class="tela">
+  <div class="topo">
+    <button class="btn-icon" onclick="irHome()">🏠</button>
+  </div>
+  <div class="login-logo">Cari Santos Studio</div>
+  <div class="login-sub">Área exclusiva das profissionais</div>
+  <div class="login-form">
+    <label>Profissional</label>
+    <select id="loginNome">
+      <option value="">Selecione...</option>
+      <option value="Carina">Carina</option>
+      <option value="Adriana">Adriana</option>
+      <option value="Camila">Camila</option>
+    </select>
+    <label>Senha</label>
+    <input type="password" id="loginSenha" placeholder="Digite sua senha" onkeydown="if(event.key==='Enter')fazerLogin()"/>
+    <button class="btn-login" onclick="fazerLogin()">Entrar</button>
+    <div class="login-erro" id="loginErro">Profissional ou senha incorretos.</div>
+    <span class="link-voltar" onclick="irHome()">← Voltar para o início</span>
+  </div>
+</div>
+
+<!-- ===== TELA 5 — ÁREA DA PROFISSIONAL ===== -->
+<div id="telaProArea" class="tela">
+  <div class="pro-header">
+    <div class="pro-avatar">💅</div>
+    <div>
+      <div class="pro-nome" id="proNomeLogada"></div>
+      <div class="pro-cargo">Profissional</div>
+    </div>
+    <button class="pro-sair" onclick="sairPro()">Sair</button>
+  </div>
+  <div class="cal-mensal" id="calMensal"></div>
+  <div class="ag-detalhe" id="agDetalhe"></div>
+</div>
+
+<!-- ===== MODAL AGENDAMENTO ===== -->
+<div id="modalOverlay" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <h3>Confirmar agendamento</h3>
+    <div class="modal-resumo" id="modalResumo"></div>
+    <label style="font-size:13px;color:var(--texto-suave);display:block;margin-bottom:5px">Seu nome</label>
+    <input type="text" id="inputNome" placeholder="Nome completo" />
+    <label style="font-size:13px;color:var(--texto-suave);display:block;margin-bottom:5px">Seu WhatsApp (com DDD)</label>
+    <input type="tel" id="inputTel" placeholder="Ex: 81999990000" />
+    <div class="modal-btns">
+      <button class="btn-fechar" onclick="fecharModal()">Cancelar</button>
+      <button class="btn-confirmar" onclick="salvarAgendamento()">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MODAL NOTIFICAÇÕES ===== -->
+<div id="modalNotif" class="modal-overlay" style="display:none">
+  <div class="modal">
+    <div style="text-align:center; font-size:40px; margin-bottom:10px">✅</div>
+    <h3>Agendamento realizado!</h3>
+    <div class="modal-resumo" id="notifResumo"></div>
+    <div class="wpp-opcoes">
+      <button class="wpp-btn" onclick="abrirWpp('cliente')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766 0-3.18-2.587-5.771-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.982-.363-1.747-.756-2.872-2.506-2.959-2.622-.087-.116-.712-.947-.712-1.804 0-.857.449-1.278.608-1.45.159-.174.347-.217.463-.217.116 0 .232.001.332.005.109.004.253-.042.396.3.145.348.492 1.203.535 1.29.044.087.073.188.014.304-.058.116-.087.188-.174.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86.174.088.275.073.377-.043.101-.117.434-.506.549-.68.116-.174.232-.145.39-.087.159.058 1.013.477 1.187.564.174.087.289.13.332.202.045.075.045.433-.099.839z"/></svg>
+        Enviar confirmação para meu Whats
+      </button>
+      <button class="btn-fechar" onclick="fecharNotif()">Fechar</button>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script>
+const supabaseClient = supabase.createClient(
+  "https://hlzznkaqxdoucsplpucr.supabase.co",
+  "sb_publishable_Nf4QcS-6naNZUIa7TbrSbw_UfpOPOHx"
+);
+
+const profissionais = [
+  {nome:"Carina", servicos:["depilacao","cilios","sobrancelha"]},
+  {nome:"Adriana", servicos:["cilios","sobrancelha"]},
+  {nome:"Camila", servicos:["cilios","sobrancelha"]}
+];
+const SENHAS = { "Carina":"carina123", "Adriana":"adriana123", "Camila":"camila123" };
+const servicos = {
+  depilacao:[
+    {nome:"Buço na linha",duracao:20,preco:15},
+    {nome:"Depilação de buço",duracao:10,preco:15}
+  ],
+  cilios:[
+    {nome:"Beauty gatinho",duracao:120,preco:120},
+    {nome:"Cílios fio a fio",duracao:120,preco:120},
+    {nome:"Cílios híbrido",duracao:120,preco:130},
+    {nome:"Cílios mega volume",duracao:180,preco:140},
+    {nome:"Cílios - Volume Brasileiro",duracao:150,preco:140},
+    {nome:"Cílios - Volume Russo",duracao:150,preco:140},
+    {nome:"Remoção de cílios",duracao:30,preco:35},
+    {nome:"Cílios Coloridos",duracao:20,preco:10},
+    {nome:"Efeito Rímel",duracao:120,preco:120},
+    {nome:"Fox Eyes",duracao:170,preco:160},
+    {nome:"Fox Manutenção",duracao:175,preco:130},
+    {nome:"Lash Lifting",duracao:90,preco:100},
+    {nome:"Mega Brasileiro",duracao:180,preco:140},
+    {nome:"Volume Americano",duracao:120,preco:130},
+    {nome:"Man. 15 Dias - Fio a Fio",duracao:120,preco:100},
+    {nome:"Man. 15 Dias - Híbrido",duracao:120,preco:90},
+    {nome:"Man. 15 Dias - Volume Brasileiro",duracao:120,preco:90},
+    {nome:"Man. 15 Dias - Volume Russo",duracao:150,preco:100},
+    {nome:"Man. 30 Dias - Híbrido",duracao:120,preco:110},
+    {nome:"Man. 30 Dias - Volume Brasileiro",duracao:120,preco:110},
+    {nome:"Man. 30 Dias - Volume Russo",duracao:150,preco:120},
+    {nome:"SPA Labial",duracao:10,preco:10}
+  ],
+  sobrancelha:[
+    {nome:"Design simples",duracao:30,preco:30},
+    {nome:"Design com henna",duracao:60,preco:45},
+    {nome:"Brow lamination",duracao:60,preco:100},
+    {nome:"Micropigmentação",duracao:180,preco:380}
+  ]
+};
+const NUMERO_STUDIO = "5581998141925";
+
+let servicoEscolhido, profissionalEscolhido, dataSelecionada, pendente;
+let dataBase = new Date(), agendamentos = [], proLogada = null, calMes = new Date(), calDiaSelecionado = null;
+let historicoNavegacao = ["telaServicos"];
+
+function formatDuracao(min) { return min < 60 ? `${min} min` : `${Math.floor(min/60)}h${min%60 > 0 ? String(min%60).padStart(2,'0') : ''}`; }
+
+async function carregarAgendamentos() {
+  const { data, error } = await supabaseClient.from('agendamentos').select('*');
+  if (!error) agendamentos = data;
+}
+
+function mostrarTela(id) {
+  document.querySelectorAll(".tela").forEach(d => d.classList.remove("ativo"));
+  document.getElementById(id).classList.add("ativo");
+  if(historicoNavegacao[historicoNavegacao.length-1] !== id) historicoNavegacao.push(id);
+}
+
+function irHome() { historicoNavegacao = ["telaServicos"]; resetarFluxo(); mostrarTela("telaServicos"); }
+function voltar() { if(historicoNavegacao.length > 1){ historicoNavegacao.pop(); mostrarTela(historicoNavegacao[historicoNavegacao.length-1]); } else irHome(); }
+function resetarFluxo() { servicoEscolhido = null; profissionalEscolhido = null; dataSelecionada = null; document.querySelectorAll(".subservicos").forEach(el => { el.classList.remove("ativo"); el.innerHTML = ""; }); }
+
+function toggle(cat) {
+  const div = document.getElementById(cat), arrow = document.getElementById("arrow-"+cat), aberto = div.classList.contains("ativo");
+  document.querySelectorAll(".subservicos").forEach(el => { el.classList.remove("ativo"); el.innerHTML = ""; });
+  if (aberto) return;
+  servicos[cat].forEach((s, i) => {
+    const item = document.createElement("div");
+    item.className = "item";
+    item.innerHTML = `<strong>${s.nome}</strong><div class="item-info">⏱ ${formatDuracao(s.duracao)} | 💰 R$${s.preco}</div><button onclick="reservar('${cat}', ${i})">Reservar</button>`;
+    div.appendChild(item);
+  });
+  div.classList.add("ativo");
+}
+
+function reservar(cat, i) {
+  servicoEscolhido = servicos[cat][i];
+  mostrarTela("telaProfissional");
+  const lista = document.getElementById("listaProfissionais");
+  lista.innerHTML = "";
+  profissionais.forEach(p => {
+    if (p.servicos.includes(cat)) {
+      const btn = document.createElement("button");
+      btn.textContent = "👤 " + p.nome;
+      btn.onclick = () => selecionarProfissional(p.nome, btn);
+      lista.appendChild(btn);
+    }
+  });
+}
+
+function selecionarProfissional(nome, btnEl) {
+  profissionalEscolhido = nome;
+  document.getElementById("calSection").style.display = "block";
+  document.querySelectorAll("#listaProfissionais button").forEach(b => b.classList.remove("sel"));
+  btnEl.classList.add("sel");
+  gerarDias(); atualizarMes();
+}
+
+function mostrarListaMeses() {
+    const container = document.getElementById('calendario-corpo'); // Ou o ID do seu modal
+    container.innerHTML = ''; // Limpa o conteúdo atual
+    
+    const meses = [
+        'Janeiro', 'Fevereiro', 'Março', 'Abril', 
+        'Maio', 'Junho', 'Julho', 'Agosto', 
+        'Setembro', 'Outubro', 'Novembro', 'Dezembro'
+    ];
+
+    const grid = document.createElement('div');
+    grid.className = 'meses-grid'; // Classe CSS para as 4 colunas
+
+    meses.forEach((mes, index) => {
+        const divMes = document.createElement('div');
+        divMes.innerText = mes;
+        divMes.onclick = () => selecionarMes(index);
+        grid.appendChild(divMes);
+    });
+
+    container.appendChild(grid);
+}
+
+function atualizarMes() {
+  const meses = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  document.getElementById("mesAtual").textContent = meses[dataBase.getMonth()] + " " + dataBase.getFullYear();
+}
+
+function mudarDia(v) { dataBase.setDate(dataBase.getDate() + v); gerarDias(); atualizarMes(); }
+
+function gerarDias() {
+  const container = document.getElementById("dias"), sem = ["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"], base = new Date(dataBase);
+  container.innerHTML = "";
+  for (let i = -3; i <= 3; i++) {
+    const d = new Date(base); d.setDate(base.getDate() + i);
+    const isDom = d.getDay() === 0, div = document.createElement("div");
+    div.className = "dia" + (isDom ? " domingo" : "");
+    div.innerHTML = `<div class="semana">${sem[d.getDay()]}</div><div class="numero">${d.getDate()}</div>`;
+    if (!isDom) div.onclick = (e) => selecionarDia(e, d);
+    container.appendChild(div);
+  }
+}
+
+function selecionarDia(e, dataObj) {
+  document.querySelectorAll(".dia").forEach(d => d.classList.remove("ativo"));
+  e.currentTarget.classList.add("ativo");
+  dataSelecionada = dataObj.toISOString().split("T")[0];
+  gerarHorarios(dataSelecionada);
+}
+
+function gerarHorarios(data) {
+  const container = document.getElementById("horarios");
+  const hlist = ["08:00","08:30","09:00","09:30","10:00","10:30","11:00","11:30","13:00","13:30","14:00","14:30","15:00","15:30","16:00","16:30","17:00","17:30"];
+  const ocupados = agendamentos.filter(a => a.profissional === profissionalEscolhido && a.data === data && a.status !== 'cancelado').map(a => a.hora);
+  container.innerHTML = "";
+  hlist.forEach(h => {
+    if (!ocupados.includes(h)) {
+      const btn = document.createElement("button");
+      btn.textContent = h; btn.onclick = () => abrirModal(data, h);
+      container.appendChild(btn);
+    }
+  });
+}
+
+function abrirModal(data, hora) {
+  pendente = { data, hora };
+  const [ano, mes, dia] = data.split("-");
+  document.getElementById("modalResumo").innerHTML = `<strong>${servicoEscolhido.nome}</strong><br>👤 ${profissionalEscolhido} | 📅 ${dia}/${mes}/${ano} às ${hora}`;
+  document.getElementById("modalOverlay").style.display = "flex";
+}
+
+function fecharModal() { document.getElementById("modalOverlay").style.display = "none"; }
+function fecharNotif() { document.getElementById("modalNotif").style.display = "none"; }
+
+async function salvarAgendamento() {
+  const nome = document.getElementById("inputNome").value.trim();
+  const tel = document.getElementById("inputTel").value.trim();
+  
+  if (!nome || !tel) return alert("Preencha os campos!");
+
+  // CORREÇÃO AQUI: Incluindo preco e duracao que vêm do servicoEscolhido
+  const novo = { 
+    cliente: nome, 
+    telefone: tel, 
+    servico: servicoEscolhido.nome, 
+    preco: servicoEscolhido.preco,    // Adicionado
+    duracao: servicoEscolhido.duracao, // Adicionado
+    profissional: profissionalEscolhido, 
+    data: pendente.data, 
+    hora: pendente.hora, 
+    status: 'pendente' 
+  };
+
+  const { error } = await supabaseClient.from('agendamentos').insert([novo]);
+  
+  if (error) {
+    console.error(error);
+    return alert("Erro ao salvar! Verifique se as colunas 'preco' e 'duracao' existem no seu Supabase.");
+  }
+
+  fecharModal(); 
+  await carregarAgendamentos();
+  
+  document.getElementById("notifResumo").innerHTML = `<strong>${novo.servico}</strong><br>📅 ${novo.data.split('-').reverse().join('/')} às ${novo.hora}`;
+  document.getElementById("modalNotif").style.display = "flex";
+}
+
+function abrirWpp(tipo) {
+  const telCli = document.getElementById("inputTel").value.replace(/\D/g, "");
+  const msgCli = `Olá! Confirmei meu agendamento de ${servicoEscolhido.nome} no Cari Santos Studio para o dia ${pendente.data.split('-').reverse().join('/')} às ${pendente.hora}.`;
+  window.open(`https://wa.me/55${telCli}?text=${encodeURIComponent(msgCli)}`, "_blank");
+}
+
+// --- FUNÇÕES DE NAVEGAÇÃO E CALENDÁRIO ---
+function mudarCalMes(v) { calMes.setMonth(calMes.getMonth() + v); calDiaSelecionado = null; renderCalMensal(); }
+function selecionarCalDia(dataStr) { calDiaSelecionado = dataStr; renderCalMensal(); }
+
+function renderCalMensal() {
+  const meses = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+  const ano = calMes.getFullYear(), mes = calMes.getMonth(), hoje = new Date();
+  const agPro = agendamentos.filter(a => a.profissional === proLogada && a.status !== 'cancelado');
+  const diasComAg = {}; agPro.forEach(a => diasComAg[a.data] = (diasComAg[a.data] || 0) + 1);
+  const primeiroDia = new Date(ano, mes, 1).getDay(), totalDias = new Date(ano, mes + 1, 0).getDate();
+
+  let html = `<div class="cal-head"><button onclick="mudarCalMes(-1)">◀</button><span class="cal-titulo">${meses[mes]} ${ano}</span><button onclick="mudarCalMes(1)">▶</button></div><div class="cal-grid-header"><span>Dom</span><span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span></div><div class="cal-grid">`;
+  for (let i = 0; i < primeiroDia; i++) html += `<div class="cal-cell vazio"></div>`;
+  for (let d = 1; d <= totalDias; d++) {
+    const dataStr = `${ano}-${String(mes + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+    const qt = diasComAg[dataStr] || 0, classes = ["cal-cell", new Date(ano,mes,d).getDay()===0?"dom":"", qt>0?"tem-ag":"", d===hoje.getDate()&&mes===hoje.getMonth()?"hoje":"", calDiaSelecionado===dataStr?"ativo":""].join(" ");
+    html += `<div class="${classes}" onclick="selecionarCalDia('${dataStr}')"><div class="cel-num">${d}</div><div style="display:flex;justify-content:center;gap:1px">${qt>0?'<span class="ag-bolinha"></span>'.repeat(Math.min(qt,3)):""}</div></div>`;
+  }
+  document.getElementById("calMensal").innerHTML = html + "</div>";
+  renderAgDetalhe();
+}
+
+function renderAgDetalhe() {
+  const container = document.getElementById("agDetalhe");
+  if (!calDiaSelecionado) return container.innerHTML = "";
+  
+  const ags = agendamentos.filter(a => a.profissional === proLogada && a.data === calDiaSelecionado).sort((a,b)=>a.hora.localeCompare(b.hora));
+  
+  let html = `<h3>📅 ${calDiaSelecionado.split("-").reverse().join("/") }</h3>`;
+  
+  if (ags.length === 0) {
+    html += "<p class='nenhum'>Sem agendamentos.</p>";
+  } else {
+    ags.forEach(a => {
+      const cor = a.status === 'concluido' ? '#16a34a' : (a.status === 'cancelado' ? '#dc2626' : '#db2777');
+      
+      html += `
+        <div class="ag-card" style="border-left:4px solid ${cor}">
+          <span class="ag-hora">${a.hora}</span>
+          <strong>${a.servico}</strong>
+          <span>👤 ${a.cliente} | 📱 ${a.telefone}</span>
+          <p style="font-size:11px;margin-top:5px;color:${cor}">Status: ${a.status || 'pendente'}</p>
+          ${a.motivo ? `<p style="font-size:10px;font-style:italic">Motivo: ${a.motivo}</p>` : ''}
+          
+          <!-- REGRA PARA SUMIR OS BOTÕES: Só aparecem se o status for pendente -->
+          ${(a.status === 'pendente' || !a.status) ? `
+            <div style="margin-top:8px; display:flex; gap:4px">
+              <button onclick="mudarStatus('${a.id}','concluido')" style="flex:1; cursor:pointer; font-size:10px; padding:6px; background:#dcfce7; border:1px solid #86efac; border-radius:4px">Concluir</button>
+              <button onclick="prepararCancelamento('${a.id}','${a.cliente}','${a.telefone}','${a.servico}','${a.hora}')" style="flex:1; cursor:pointer; font-size:10px; padding:6px; background:#fee2e2; border:1px solid #fca5a5; border-radius:4px">Cancelar</button>
+            </div>
+          ` : ''}
+        </div>`;
+    });
+  }
+  container.innerHTML = html;
+}
+
+// --- FUNÇÃO CORRIGIDA: MEUS AGENDAMENTOS ---
+function verMeusAgendamentos() {
+  const tel = prompt("Digite seu telefone (apenas números) para consultar:");
+  if (!tel) return;
+  
+  const telBusca = tel.replace(/\D/g, "");
+  const filtrados = agendamentos.filter(a => a.telefone.replace(/\D/g, "") === telBusca);
+  const container = document.getElementById("listaAgendamentos");
+  
+  container.innerHTML = ""; 
+
+  if (filtrados.length === 0) {
+    container.innerHTML = "<p style='text-align:center; padding:20px; color:#666;'>Nenhum agendamento encontrado.</p>";
+  } else {
+    filtrados.forEach(a => {
+      const statusCor = a.status === 'cancelado' ? '#dc2626' : (a.status === 'concluido' ? '#16a34a' : '#db2777');
+      const div = document.createElement("div");
+      div.className = "ag-card"; 
+      div.style.cssText = `border-left: 4px solid ${statusCor}; margin-bottom: 12px; padding: 15px; background: #fff; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.08);`;
+
+      div.innerHTML = `
+        <div style="display:flex; justify-content:space-between;">
+          <strong style="color: #333;">${a.servico}</strong>
+          <span style="color:${statusCor}; font-size:10px; font-weight:bold;">${a.status.toUpperCase()}</span>
+        </div>
+        <div style="font-size:13px; margin-top:8px; color:#666;">
+          📅 ${a.data.split('-').reverse().join('/')} às <strong>${a.hora}</strong><br>
+          👤 Profissional: ${a.profissional}
+        </div>
+        ${a.status === 'pendente' ? `
+          <button onclick="cancelarPeloCliente('${a.id}')" style="margin-top:10px; background:#fee2e2; color:#dc2626; border:none; padding:8px; border-radius:6px; cursor:pointer; font-size:11px; width:100%; font-weight:bold;">
+            ❌ Cancelar meu agendamento
+          </button>
+        ` : ''}
+        ${a.motivo ? `<div style="font-size:11px; color:#999; font-style:italic; margin-top:8px; border-top: 1px solid #eee; padding-top: 5px;">Motivo: ${a.motivo}</div>` : ''}
+      `;
+      container.appendChild(div);
+    });
+  }
+  mostrarTela("telaMeus");
+}
+
+// Função para o cliente cancelar (exigindo motivo)
+async function cancelarPeloCliente(id) {
+  const motivo = prompt("Para cancelar, por favor escreva o motivo:");
+  if (motivo === null || motivo.trim() === "") {
+    alert("O motivo é obrigatório para cancelar.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from('agendamentos')
+    .update({ status: 'cancelado', motivo: "CANCELADO PELO CLIENTE: " + motivo })
+    .eq('id', id);
+
+  if (!error) {
+    alert("Agendamento cancelado com sucesso.");
+    await carregarAgendamentos(); // Atualiza a lista local
+    verMeusAgendamentos(); // Recarrega a tela
+  } else {
+    alert("Erro ao cancelar. Tente novamente.");
+  }
+}
+
+// --- FUNÇÃO CORRIGIDA: CANCELAMENTO ---
+async function prepararCancelamento(id, cliente, telefone, servico, hora) {
+  const motivo = prompt(`Motivo do cancelamento para ${cliente}:`);
+  if (motivo === null || motivo.trim() === "") return;
+
+  try {
+    const { error } = await supabaseClient
+      .from('agendamentos')
+      .update({ status: 'cancelado', motivo: motivo })
+      .eq('id', id);
+
+    if (error) throw error;
+
+    alert("Agendamento cancelado!");
+    const msg = `Olá ${cliente}, o Cari Santos Studio precisou cancelar seu agendamento (${servico} às ${hora}). Motivo: ${motivo}`;
+    window.open(`https://wa.me/55${telefone.replace(/\D/g,"")}?text=${encodeURIComponent(msg)}`, "_blank");
+    
+    await carregarAgendamentos(); 
+    renderCalMensal();
+  } catch (err) {
+    alert("Erro ao salvar: Verifique se a coluna 'motivo' existe no Supabase.");
+  }
+}
+
+async function mudarStatus(id, novoStatus) {
+  const { error } = await supabaseClient.from('agendamentos').update({ status: novoStatus }).eq('id', id);
+  if (!error) { await carregarAgendamentos(); renderCalMensal(); }
+}
+
+function abrirSeletorMes() {
+  const seletor = document.getElementById("seletorMes");
+  const meses = ["Jan","Fev","Mar","Abr","Mai","Jun","Jul","Ago","Set","Out","Nov","Dez"];
+  
+  // Se já estiver aberto, fecha. Se estiver fechado, desenha e abre.
+  if (seletor.style.display === "grid") {
+    seletor.style.display = "none";
+  } else {
+    seletor.style.display = "grid";
+    seletor.style.gridTemplateColumns = "repeat(3, 1fr)"; // 3 colunas
+    seletor.innerHTML = meses.map((m, i) => 
+      `<button onclick="escolherMes(${i})">${m}</button>`
+    ).join('');
+  }
+}
+
+function escolherMes(mesIndice) {
+  dataBase.setMonth(mesIndice);
+  document.getElementById("seletorMes").style.display = "none";
+  atualizarMes();
+  gerarDias();
+}
+
+function fazerLogin() {
+  const nome = document.getElementById("loginNome").value;
+  const senha = document.getElementById("loginSenha").value;
+  const erro = document.getElementById("loginErro");
+
+  // Verifica se o nome existe e se a senha coincide com o objeto SENHAS
+  if (nome && SENHAS[nome] === senha) {
+    proLogada = nome; // Define quem entrou
+    document.getElementById("proNomeLogada").textContent = nome; // Exibe o nome no topo
+    erro.style.display = "none"; // Esconde erro se houver
+    
+    // Limpa o formulário para a próxima vez
+    document.getElementById("loginSenha").value = "";
+    
+    mostrarTela("telaProArea"); // Vai para a agenda
+    renderCalMensal(); // Desenha o calendário da profissional
+  } else {
+    // Se errar, mostra a mensagem vermelha
+    erro.style.display = "block";
+  }
+}
+
+function sairPro() { proLogada = null; irHome(); }
+window.onload = carregarAgendamentos;
+</script>
+</body>
+</html>
